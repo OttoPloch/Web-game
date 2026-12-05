@@ -3,24 +3,20 @@
   <head>
     <meta charset="utf-8">
     <title>G A M E</title>
-    <link rel="stylesheet" href="http://localhost:8080/style.css">
+    <script src="host.js"></script>
+    <link id="style" rel="stylesheet">
+    <script>
+      document.getElementById("style").href = getURL("http://", "/style.css");
+    </script>
   </head>
   <body>
-    <canvas id="canvas">Game canvas</canvas>
+    <div id="canvas-div">
+      <canvas id="canvas" width="600px" height="400px">Game canvas</canvas>
+      <script id="script"></script>
+    </div>
+
     <script>
-      function draw()
-      {
-        const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
-
-        ctx.fillStyle = "rgb(200 0 0)";
-        ctx.fillRect(10, 10, 50, 50);
-
-        ctx.fillStyle = "rgb(0 0 200 / 50%)";
-        ctx.fillRect(30, 30, 50, 50);
-      }
-
-      draw();
+      document.getElementById("script").src = getURL("http://", "/graphics.js"); 
     </script>
   </body>
 </html>

@@ -5,13 +5,8 @@ import gzip
 sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0)
 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
-port = 8080
-
-my_ip = socket.gethostbyname(socket.gethostname())
-print(my_ip)
-print("port " + str(port))
-
 sock.bind(("", 8080))
+print(sock.getsockname())
 
 sock.listen(5)
 

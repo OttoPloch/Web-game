@@ -1,10 +1,26 @@
-var stage = acgraph.create('stage-container');
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
 
-stage.rect(0, 0, stage.width(), stage.height()).stroke('black');
+ctx.beginPath();
+ctx.moveTo(575, 300);
+ctx.lineTo(200, 375);
+ctx.lineTo(25, 125);
+ctx.fill();
 
-var circle = stage.circle(150, 150, 50).fill(['white', 'gray'], 270);
+ctx.strokeStyle = "red";
+ctx.beginPath();
+ctx.moveTo(75, 25);
+ctx.quadraticCurveTo(0, 0, 20, 100);
+ctx.stroke();
 
-circle.listen("click", function(e) {
-	circle.setPosition(300, 300);
-});
+const rect = new Path2D();
+rect.rect(10, 10, 50, 50);
+
+const circle = new Path2D();
+circle.arc(400, 300, 75, 0, Math.PI * 2);
+
+ctx.stroke(rect);
+
+ctx.fillStyle = "blue";
+ctx.fill(circle);
 
