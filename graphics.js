@@ -1,6 +1,10 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
+ctx.fillStyle = "blue";
+
+/*
+
 ctx.beginPath();
 ctx.moveTo(575, 300);
 ctx.lineTo(200, 375);
@@ -38,3 +42,4 @@ for (let y = 0; y < 5; y++)
   }
 }
 
+*/

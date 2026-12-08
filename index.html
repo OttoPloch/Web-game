@@ -8,6 +8,8 @@
     <script>
       document.getElementById("style").href = getURL("http://", "/style.css");
     </script>
+    <script src="input.js"></script>
+    <script src="connection.js"></script>
   </head>
   <body>
     <div id="canvas-div">
@@ -15,8 +17,16 @@
       <script id="script"></script>
     </div>
 
+    <div id="time"></div>
+
+    <script id="update_script" type="text/javascript"></script> 
+
     <script>
       document.getElementById("script").src = getURL("http://", "/graphics.js"); 
+      document.getElementById("update_script").src = getURL("http://", "/update.js");
     </script>
+
+
+
   </body>
 </html>
