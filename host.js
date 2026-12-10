@@ -1,6 +1,15 @@
-let host = "172.16.156.59:8080";
+let host = "localhost:"
+let http_port = "8080"
+let ws_port = "8081"
 
 function getURL( before, after )
 {
-	return before + host + after;
+  if ( before.substring(0, 4) == "http" )
+  {
+    return before + host + http_port + after;
+  }
+  else if ( before.substring(0, 2) == "ws" )
+  {
+    return before + host + ws_port + after;
+  }
 }
