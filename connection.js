@@ -1,5 +1,7 @@
+var websocket;
+
 window.addEventListener("DOMContentLoaded", () => {
-  const websocket = new WebSocket(getURL("ws://", "/"));
+  websocket = new WebSocket(getURL("ws://", "/"));
 
   document.querySelector(".minus").addEventListener("click", () => {
     websocket.send(JSON.stringify({ action: "minus" }));
@@ -16,7 +18,12 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 });
 
+void sendPosition(position)
+{
+  websocket.send(JSON.stringify({ action: "position", pos_x: str(position[0]), pos_y: str(position[1]) }));
 
+  console.log("sent position data", position);
+}
 
 
 

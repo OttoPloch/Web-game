@@ -20,6 +20,8 @@ function update()
   if (currentlyPressedKeys["ArrowUp"])
     y -= 2;
 
+  sendPosition([x, y]);
+
   ctx.beginPath();
   ctx.arc(x, y, 15, 0, Math.PI * 2);
   ctx.fill();
