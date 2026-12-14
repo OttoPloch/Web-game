@@ -1,14 +1,14 @@
 import socket
 import os
 
-import counter
+import game
 import asyncio
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0)
 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
 sock.bind(("", 8080))
-print(sock.getsockname())
+# print(sock.getsockname())
 
 sock.listen(5)
 
@@ -17,21 +17,21 @@ database = {}
 def run_server():
   while True:
     (client_sock, client_address) = sock.accept()
-    print("NEW CLIENT")
-    print(str(client_address))
+    # print("NEW CLIENT")
+    # print(str(client_address))
 
     data_raw = client_sock.recv(1024)
 
     data_string = data_raw.decode("utf-8", errors="replace")
-    print("DATA:")
-    print(data_string)
+    # print("DATA:")
+    # print(data_string)
 
     if data_string[:3] == "GET":
-      print("GET REQUEST RECEIVED")
+      # print("GET REQUEST RECEIVED")
 
       requested_file = data_string[4:]
       requested_file = requested_file.split(" ")[0]
-      print("REQUESTED: " + str(requested_file));
+      # print("REQUESTED: " + str(requested_file));
 
       file_path = requested_file
 
@@ -60,19 +60,19 @@ def run_server():
             client_sock.send(b'Connection: close\r\n')
             client_sock.send(b'\r\n')
             
-            print("RESPONDING WITH:")
-            print(file.read()[:2000])
+            # print("RESPONDING WITH:")
+            # print(file.read()[:2000])
             file.seek(0)
-            if os.path.getsize(file_path) > 2000:
-              print(f"+ {os.path.getsize(file_path) - 2000} more bytes")
+            # if os.path.getsize(file_path) > 2000:
+              # print(f"+ {os.path.getsize(file_path) - 2000} more bytes")
             client_sock.sendfile(file)
-    else:
-      print("Other Request received... Closing connection")
+    # else:
+      # print("Other Request received... Closing connection")
 
     client_sock.close()
 
 async def main():
-  a = asyncio.create_task(counter.counter_main())
+  a = asyncio.create_task(game.main())
   b = asyncio.to_thread(run_server)
   await asyncio.gather(a, b)
 
