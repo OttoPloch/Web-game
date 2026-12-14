@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>G A M E</title>
+    <script src="host.js"></script>
+    <link id="style" rel="stylesheet">
+    <script>
+      document.getElementById("style").href = getURL("http://", "/style.css");
+    </script>
+    <script src="input.js"></script>
+    <script src="connection.js"></script>
+  </head>
+  <body>
+    <div id="canvas-div">
+      <canvas id="canvas" width="600px" height="400px">Game canvas</canvas>
+      <script id="script"></script>
+    </div>
+
+    <script id="update_script" type="text/javascript"></script> 
+
+    <script>
+      document.getElementById("script").src = getURL("http://", "/graphics.js"); 
+      document.getElementById("update_script").src = getURL("http://", "/update.js");
+    </script>
+
+
+
+  </body>
+</html>

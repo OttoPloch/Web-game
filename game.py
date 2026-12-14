@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import random
 
 from websockets.exceptions import ConnectionClosed
 from websockets.asyncio.server import broadcast, serve
@@ -53,7 +54,7 @@ async def handler(websocket):
   global USERS, USER_ID_COUNTER
 
   USER_ID_COUNTER += 1
-  user = User(websocket, USER_ID_COUNTER - 1, 0, 0)
+  user = User(websocket, USER_ID_COUNTER - 1, random.randint(0, 600), random.randint(0, 400))
 
   try:
     USERS.add(user)
@@ -91,6 +92,6 @@ async def handler(websocket):
     broadcast(event_remove_user(user.user_id))
 
 async def main():
-  server = await serve(handler, "localhost", 8081)
+  server = await serve(handler, "", 8081)
   await server.serve_forever()
 

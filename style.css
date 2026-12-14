@@ -1,3 +1,11 @@
+* {
+  color: black;
+}
+
+body {
+  background-color: #FEA866;
+}
+
 canvas {
   width: 600px;
   height: 400px;
@@ -9,5 +17,32 @@ canvas {
 #canvas-div {
   margin: auto;
   width: fit-content;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.form {
+  border: 4px outset beige;
+  border-radius: 6px;
+
+  width: 50%;
+  margin: auto;
+
+  padding: 20px;
+}
+
+.form_content {
+  margin: 5px;
+
+}
+
+.form_button {
+  background-color: gray;
+  color: white;
+
+  width: 80px;
+  height: 40px;
 }
 

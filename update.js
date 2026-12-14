@@ -1,10 +1,5 @@
 function update()
 {
-  var now = new Date();
-  document.getElementById("time").innerHTML = [now.getSeconds(), now.getMilliseconds()].join(".");
-
-
-
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   var old_x = x;
@@ -38,4 +33,4 @@ function update()
   }
 }
 
-setInterval(update, 100);
+setInterval(update, 50);

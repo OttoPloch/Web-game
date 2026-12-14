@@ -1,5 +1,7 @@
 build
 out
+__pycache__
+.venv
 .cache
 .idea
 .vs

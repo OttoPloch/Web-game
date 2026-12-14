@@ -12,6 +12,19 @@ function add_user(user_id, pos_x, pos_y)
   balls.add(new Ball(Number(user_id), Number(pos_x), Number(pos_y)));
 }
 
+function remove_user(user_id)
+{
+  for (const ball of balls)
+  {
+    if (ball.user_id == user_id)
+    {
+      console.log("Removing ball with id ", ball.user_id);
+      balls.delete(ball);
+    }
+  }
+
+}
+
 var websocket;
 var user_id = -1;
 var x = 0;
@@ -45,6 +58,9 @@ window.addEventListener("DOMContentLoaded", () => {
       case "new user":
         add_user(event.user_id, event.pos_x, event.pos_y);
         break;
+      case "remove user":
+        remove_user(event.user_id);
+        break;
       case "position":
         console.log(event);
 
@@ -57,9 +73,8 @@ window.addEventListener("DOMContentLoaded", () => {
             ball.y = Number(event.pos_y);
           }
         }
+        break;
     }
-
-    // console.log("RECEIVED:", event);
   };
 });
 

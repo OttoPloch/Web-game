@@ -2,34 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>G A M E</title>
+    <title>Join Game</title>
     <script src="host.js"></script>
-    <link id="style" rel="stylesheet">
-    <script>
-      document.getElementById("style").href = getURL("http://", "/style.css");
-    </script>
-    <script src="input.js"></script>
-    <script src="connection.js"></script>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div id="canvas-div">
-      <canvas id="canvas" width="600px" height="400px">Game canvas</canvas>
-      <script id="script"></script>
+
+  <div style="margin: auto; display: flex; justify-content: center; align-items: center;">
+    <img id="welcome_img" class="pixelated" style="width: 80%;">
+  </div>
+
+  <form class="form">
+    <label for="name">Name</label>
+    <input type="text" name="name" class="form_content" placeholder="John">
+    <br>
+    <label for="color">Color</label>
+    <input type="color" name="color" class="form_content">
+    <br>
+    <div style="display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+      <input type="submit" class="form_button" value="Join">
     </div>
+  </form>
 
-    <div id="time"></div>
+  <a id="link">Just go to game</a>
 
-    <script id="update_script" type="text/javascript"></script> 
-
-    <div class="minus">MINUS</div>
-    <div class="plus">PLUS</div>
-
-    <script>
-      document.getElementById("script").src = getURL("http://", "/graphics.js"); 
-      document.getElementById("update_script").src = getURL("http://", "/update.js");
-    </script>
-
-
+  <script>
+    document.getElementById("welcome_img").src = getURL("http://", "/welcome.png");
+    document.getElementById("link").href = getURL("http://", "/game.html");
+  </script>
 
   </body>
 </html>
+
