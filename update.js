@@ -46,7 +46,7 @@ function update()
 
   ctx.fillStyle = "blue";
   ctx.beginPath();
-  ctx.arc(x, y, 15, 0, Math.PI * 2);
+  ctx.arc(x, y, 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
@@ -74,4 +74,4 @@ function sendPosition()
 }
 
 setInterval(update, 16.667);
-setInterval(sendPosition, 33);
+setInterval(sendPosition, 20);
