@@ -1,0 +1,19 @@
+* {
+  background-color: gray;
+}
+
+canvas {
+  width: 600px;
+  height: 400px;
+
+  border: 2px inset black;
+  image-rendering: pixelated;
+
+  background-color: white;
+}
+
+#canvas-div {
+  margin: auto;
+  width: fit-content;
+}
+

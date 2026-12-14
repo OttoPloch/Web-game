@@ -12,7 +12,7 @@
     <img id="welcome_img" class="pixelated" style="width: 80%;">
   </div>
 
-  <form class="form">
+  <form class="form" id="the_form">
     <label for="name">Name</label>
     <input type="text" name="name" class="form_content" placeholder="John">
     <br>
@@ -28,6 +28,7 @@
 
   <script>
     document.getElementById("welcome_img").src = getURL("http://", "/welcome.png");
+    document.getElementById("the_form").action = getURL("http://", "/game.html");
     document.getElementById("link").href = getURL("http://", "/game.html");
   </script>
 

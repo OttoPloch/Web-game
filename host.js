@@ -1,4 +1,4 @@
-let host = "192.168.12.214:"
+let host = "192.168.12.230:"
 let http_port = "8080"
 let ws_port = "8081"
 
