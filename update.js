@@ -61,6 +61,7 @@ function update()
 
   for (const ball of balls)
   {
+    ctx.lineWidth = 1;
     ctx.fillStyle = ball.color;
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, 7, 0, Math.PI * 2);
@@ -68,9 +69,17 @@ function update()
     ctx.stroke();
 
     if (ball.user_id == my_user_id)
+    {
       ctx.fillText(ball.name + " (You)", ball.x, ball.y - 15);
+      ctx.lineWidth = .5;
+      ctx.strokeText(ball.name + " (You)", ball.x, ball.y - 15);
+    }
     else
+    {
       ctx.fillText(ball.name, ball.x, ball.y - 15);
+      ctx.lineWidth = .5;
+      ctx.strokeText(ball.name, ball.x, ball.y - 15);
+    }
   }
 
   for (const bullet of bullets)
