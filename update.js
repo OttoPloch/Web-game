@@ -1,7 +1,7 @@
 var last_time = Date.now();
 
-var old_x = x;
-var old_y = y;
+var old_x = 0;
+var old_y = 0;
 
 function update()
 {
@@ -17,14 +17,23 @@ function update()
   var move_x = 0;
   var move_y = 0;
   
-  if (currentlyPressedKeys["ArrowRight"])
+  if (currentlyPressedKeys["KeyD"] || currentlyPressedKeys["ArrowRight"])
     move_x = 2;
-  if (currentlyPressedKeys["ArrowDown"])
+  if (currentlyPressedKeys["KeyS"] || currentlyPressedKeys["ArrowDown"])
     move_y = 2;
-  if (currentlyPressedKeys["ArrowLeft"])
+  if (currentlyPressedKeys["KeyA"] || currentlyPressedKeys["ArrowLeft"])
     move_x = -2;
-  if (currentlyPressedKeys["ArrowUp"])
+  if (currentlyPressedKeys["KeyW"] || currentlyPressedKeys["ArrowUp"])
     move_y = -2;
+  
+  if (currentlyPressedKeys["KeyP"] || mouseDown)
+  {
+    var diffX = mouseX - x;
+    var diffY = mouseY - y;
+    var angle = Math.atan2(diffY, diffX);
+
+    websocket.send(JSON.stringify({ action: "bullet", from_user_id: String(my_user_id), pos_x: String(x), pos_y: String(y), angle: String(angle) }));
+  }
 
   if (move_x != 0 && move_y != 0)
   {
@@ -62,6 +71,15 @@ function update()
       ctx.fillText(ball.name + " (You)", ball.x, ball.y - 15);
     else
       ctx.fillText(ball.name, ball.x, ball.y - 15);
+  }
+
+  for (const bullet of bullets)
+  {
+    ctx.fillStyle = "maroon";
+    ctx.beginPath();
+    ctx.arc(bullet.x, bullet.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
   }
 }
 

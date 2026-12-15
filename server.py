@@ -27,7 +27,7 @@ def run_server():
     # print(data_string)
 
     if data_string[:3] == "GET":
-      print("GET REQUEST RECEIVED")
+      # print("GET REQUEST RECEIVED")
 
       requested_file = data_string[4:]
       requested_file = requested_file.split(" ")[0]
@@ -36,24 +36,6 @@ def run_server():
         requested_file = requested_file[:requested_file.find("?")]
 
       print("REQUESTED: " + str(requested_file));
-
-#      question_mark_index = requested_file.find("?")
-#      if question_mark_index != -1:
-#        variable_string = requested_file[question_mark_index+1:]
-#        variables = {}
-#        while variable_string.find("&") != -1 or variable_string != "":
-#
-#          and_symbol_index = variable_string.find("&")
-#          if and_symbol_index == -1:
-#            sub_string = variable_string
-#            variable_string = ""
-#          else:
-#            sub_string = variable_string[:and_symbol_index]
-#            variable_string = variable_string[and_symbol_index+1:]
-#
-#          variables[sub_string[:sub_string.find("=")]] = sub_string[sub_string.find("=")+1:]
-#
-#        print(variables)
 
       file_path = requested_file
 
