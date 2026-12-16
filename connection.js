@@ -18,7 +18,7 @@ class Bullet {
 }
 
 function add_user(user_id, pos_x, pos_y, name, color) {
-  console.log("Adding ball with id ", user_id);
+  // console.log("Adding ball with id ", user_id);
   balls.add(new Ball(Number(user_id), Number(pos_x), Number(pos_y), name, color));
 }
 
@@ -28,7 +28,7 @@ function remove_user(user_id)
   {
     if (ball.user_id == user_id)
     {
-      console.log("Removing ball with id ", ball.user_id);
+      // console.log("Removing ball with id ", ball.user_id);
       balls.delete(ball);
       break;
     }
@@ -37,7 +37,7 @@ function remove_user(user_id)
 
 function add_bullet(bullet_id, from_user_id, x, y)
 {
-    console.log("Adding bullet with id ", bullet_id);
+    // console.log("Adding bullet with id ", bullet_id);
     bullets.add(new Bullet(Number(bullet_id), Number(from_user_id), Number(x), Number(y)));
 }
 
@@ -47,7 +47,7 @@ function remove_bullet(bullet_id)
     {
         if (bullet.bullet_id == bullet_id)
         {
-            console.log("Removing bullet with id ", bullet.bullet_id);
+            // console.log("Removing bullet with id ", bullet.bullet_id);
             bullets.delete(bullet);
             break;
         }    
@@ -60,6 +60,9 @@ var expected_seq = -1;
 var x = 0;
 var y = 0;
 var my_name = "No name";
+var dead = false;
+var dead_time_left = -1;
+var my_color = "red";
 
 var expected_bullet_seq = -1;
 
@@ -81,11 +84,16 @@ window.addEventListener("DOMContentLoaded", () => {
         x = Number(event.pos_x);
         y = Number(event.pos_y);
 
-        console.log("OTHERS: ", event.others);
+        // console.log("OTHERS: ", event.others);
 
         for (const other in event.others)
         {
           add_user(other, event.others[other].pos_x, event.others[other].pos_y, event.others[other].name, event.others[other].color);
+        }
+
+        for (const bullet in event.bullets)
+        {
+            add_bullet(bullet, event.bullets[bullet].pos_x, event.bullets[bullet].pos_y);
         }
 
         var params = new URLSearchParams(window.location.search); var ball_name = params.get("name");
@@ -96,6 +104,7 @@ window.addEventListener("DOMContentLoaded", () => {
           ball_color = "#e8754e";
 
         my_name = ball_name;
+        my_color = ball_color;
 
         websocket.send(JSON.stringify({ action: "my_info", name: ball_name, color: ball_color}));
         break;
@@ -108,7 +117,7 @@ window.addEventListener("DOMContentLoaded", () => {
       case "position":
         if (event.sequence < expected_seq)
         {
-          console.log("Throwing out position event with sequence number:", event.sequence, "Expected sequence number:", expected_seq);
+          // console.log("Throwing out position event with sequence number:", event.sequence, "Expected sequence number:", expected_seq);
           break;
         }
 
@@ -118,7 +127,7 @@ window.addEventListener("DOMContentLoaded", () => {
         {
           if (ball.user_id == Number(event.user_id))
           {
-            console.log("Updating ball with id ", ball.user_id, " to pos ", event.pos_x, ", ", event.pos_y);
+            // console.log("Updating ball with id ", ball.user_id, " to pos ", event.pos_x, ", ", event.pos_y);
             ball.x = Number(event.pos_x);
             ball.y = Number(event.pos_y);
           }
@@ -133,7 +142,7 @@ window.addEventListener("DOMContentLoaded", () => {
       case "bullet position":
         if (event.sequence < expected_bullet_seq)
         {
-            console.log("Throwing out bullet position with sequence number:", event.sequence, "Expected sequence number:", expected_bullet_seq); 
+            // console.log("Throwing out bullet position with sequence number:", event.sequence, "Expected sequence number:", expected_bullet_seq); 
             break;
         }
         
@@ -146,8 +155,18 @@ window.addEventListener("DOMContentLoaded", () => {
 
             bullet.x = Number(event.bullets[bullet.bullet_id].pos_x);
             bullet.y = Number(event.bullets[bullet.bullet_id].pos_y);
-            console.log("Updated bullet with id ", bullet.bullet_id, " to pos ", bullet.x, ", ", bullet.x);
+            // console.log("Updated bullet with id ", bullet.bullet_id, " to pos ", bullet.x, ", ", bullet.x);
         }
+        break;
+      case "kill":
+        dead = true;
+        dead_time_left = Number(event.length);
+        break;
+      case "alive":
+        dead = false;
+        dead_time_left = -1;
+        x = Number(event.pos_x);        
+        y = Number(event.pos_y);        
         break;
     }
   };

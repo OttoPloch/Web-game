@@ -23,6 +23,9 @@ class User:
 
   since_last_bullet = 0
 
+  dead = False
+  time_dead = 0
+
   def __init__(self, websocket, user_id, x, y):
     self.websocket = websocket
     self.user_id = user_id
@@ -32,7 +35,6 @@ class User:
 class Bullet:
     bullet_id = -1
     from_user_id = -1
-
     x = 10
     y = 10
 
@@ -62,6 +64,16 @@ EVENT_BULLET_POSITION_SEQ_COUNTER = random.randint(0, 100000)
 BULLET_SPEED = 10
 BULLET_TIME_TO_LIVE = 1
 BULLET_COOLDOWN = .2
+
+UPDATES_PER_SECOND = 60
+
+BULLET_RADIUS = 2
+USER_RADIUS = 7
+
+KILL_TIME = 3
+
+CANVAS_WIDTH = 600
+CANVAS_HEIGHT = 400
 
 # used to get dt
 LAST_TIME = time.time()
@@ -114,7 +126,7 @@ async def handler(websocket):
   global USERS, USER_ID_COUNTER, EVENT_BULLET_POSITION_SEQ_COUNTER
 
   USER_ID_COUNTER += 1
-  user = User(websocket, USER_ID_COUNTER - 1, random.randint(0, 600), random.randint(0, 400))
+  user = User(websocket, USER_ID_COUNTER - 1, random.randint(0, CANVAS_WIDTH), random.randint(0, CANVAS_HEIGHT))
 
   try:
     USERS.add(user)
@@ -131,7 +143,7 @@ async def handler(websocket):
     for bullet_i in BULLETS:
         hello_message["bullets"][str(bullet_i.bullet_id)] = {"pos_x": str(bullet_i.x), "pos_y": str(bullet_i.y)}
  
-    await websocket.send(json.dumps(hello_message))
+    await send(websocket, json.dumps(hello_message))
 
 
     has_broadcasted_user = False
@@ -152,6 +164,9 @@ async def handler(websocket):
         continue
  
       if event["action"] == "position":
+        if user.dead == True:
+            continue
+
         # store updated position
         for user_i in USERS:
           if user_i.user_id == int(event["user_id"]):
@@ -160,8 +175,11 @@ async def handler(websocket):
       
             broadcast(event_position(user_i))
       elif event["action"] == "bullet":
+        if user.dead == True:
+            continue
+
         if user.since_last_bullet < BULLET_COOLDOWN:
-           continue
+            continue
 
         user.since_last_bullet = 0
 
@@ -171,7 +189,6 @@ async def handler(websocket):
         angle = float(event["angle"])
         vel_x = BULLET_SPEED * math.cos(angle)
         vel_y = BULLET_SPEED * math.sin(angle)
-        print(vel_x, vel_y)
 
         bullet = Bullet(BULLET_ID_COUNTER - 1, int(event["from_user_id"]), float(event["pos_x"]), float(event["pos_y"]), vel_x, vel_y, BULLET_TIME_TO_LIVE)
         BULLETS.add(bullet)
@@ -186,17 +203,41 @@ async def run_websockets():
   server = await serve(handler, "", 8081)
   await server.serve_forever()
 
-async def update_bullets():
+async def update():
     global LAST_TIME, BULLETS, USERS
 
     while True:
         dt = time.time() - LAST_TIME
         LAST_TIME = time.time()
 
+        bullets_to_remove = []
         for user in USERS:
-           user.since_last_bullet += dt 
+            if user.dead == True:
+                user.time_dead += dt
+                if user.time_dead >= KILL_TIME:
+                    user.dead = False
+                    user.time_dead = 0
+                    user.x = random.randint(0, CANVAS_WIDTH)
+                    user.y = random.randint(0, CANVAS_HEIGHT)
+                    broadcast(event_position(user))
+                    await send(user.websocket, json.dumps({"type": "alive", "pos_x": str(user.x), "pos_y": str(user.y)}))
+                else:
+                    continue
 
-        print("UPDATING ", len(BULLETS), " BULLETS")
+            user.since_last_bullet += dt 
+
+            for bullet in BULLETS:
+                if bullet.from_user_id == user.user_id:
+                    continue
+
+                if math.sqrt(math.pow(bullet.x - user.x, 2) + math.pow(bullet.y - user.y, 2)) < BULLET_RADIUS + USER_RADIUS:
+                    bullets_to_remove.append(bullet)
+                    user.dead = True
+                    await send(user.websocket, json.dumps({"type": "kill", "length": KILL_TIME}))
+
+        for bullet in bullets_to_remove:
+            broadcast(event_remove_bullet(bullet.bullet_id))
+            BULLETS.remove(bullet)
 
         bullets_to_remove = []
         for bullet in BULLETS:
@@ -227,9 +268,9 @@ async def update_bullets():
         if len(BULLETS) > 0:
             broadcast(event_bullet_position())
 
-        await asyncio.sleep(16.667 / 1000)
+        await asyncio.sleep(1 / UPDATES_PER_SECOND)
 
 async def main():
     a = asyncio.create_task(run_websockets())
-    b = asyncio.create_task(update_bullets()) 
+    b = asyncio.create_task(update()) 
     asyncio.gather(a, b)
