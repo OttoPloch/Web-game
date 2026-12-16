@@ -20,7 +20,6 @@ function update()
 
   if (!dead)
   {
-
     var move_x = 0;
     var move_y = 0;
   
@@ -63,34 +62,73 @@ function update()
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "blue";
+  ctx.fillStyle = my_color;
   ctx.beginPath();
-  ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.arc(x, y, USER_RADIUS, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
-  for (const ball of balls)
+  for (const user of users)
   {
-    ctx.lineWidth = 1;
-    ctx.fillStyle = ball.color;
-    ctx.beginPath();
-    ctx.arc(ball.x, ball.y, USER_RADIUS, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    if (ball.user_id == my_user_id)
+    if (user.user_id != my_user_id)
     {
+      ctx.lineWidth = 1;
+      ctx.fillStyle = user.color;
+      ctx.beginPath();
+      ctx.arc(user.x, user.y, USER_RADIUS, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    if (user.dead)
+    {
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "red";
+
+      ctx.beginPath();
+      ctx.moveTo(user.x - 10, user.y - 10);
+      ctx.lineTo(user.x + 10, user.y + 10);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(user.x - 10, user.y + 10);
+      ctx.lineTo(user.x + 10, user.y - 10);
+      ctx.stroke();
+
+      ctx.strokeStyle = "gray";
+    }
+    
+  
+    var diffX = mouseX - x;
+    var diffY = mouseY - y;
+    var angle = Math.atan2(diffY, diffX);
+
+    var startX = x + AIM_INDICATOR_OFFSET * Math.cos(angle);
+    var startY = y + AIM_INDICATOR_OFFSET * Math.sin(angle);
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(startX + AIM_INDICATOR_RADIUS * Math.cos(angle - Math.PI / 2), startY + AIM_INDICATOR_RADIUS * Math.sin(angle - Math.PI / 2));
+    ctx.lineTo(x + (AIM_INDICATOR_OFFSET + AIM_INDICATOR_HEIGHT) * Math.cos(angle), y + (AIM_INDICATOR_OFFSET + AIM_INDICATOR_HEIGHT) * Math.sin(angle));
+    ctx.lineTo(startX + AIM_INDICATOR_RADIUS * Math.cos(angle + Math.PI / 2), startY + AIM_INDICATOR_RADIUS * Math.sin(angle + Math.PI / 2));
+    ctx.fill();
+
+
+    if (user.user_id == my_user_id)
+    {
+      ctx.fillStyle = my_color;
       ctx.font = "12px monospace";
-      ctx.fillText(ball.name + " (You)", ball.x, ball.y - 15);
+      ctx.fillText(user.name + " (You)", user.x, user.y - 15);
       ctx.lineWidth = .5;
-      ctx.strokeText(ball.name + " (You)", ball.x, ball.y - 15);
+      ctx.strokeText(user.name + " (You)", user.x, user.y - 15);
     }
     else
     {
+      ctx.fillStyle = "black";
       ctx.font = "12px monospace";
-      ctx.fillText(ball.name, ball.x, ball.y - 15);
+      ctx.fillText(user.name, user.x, user.y - 15);
       ctx.lineWidth = .5;
-      ctx.strokeText(ball.name, ball.x, ball.y - 15);
+      ctx.strokeText(user.name, user.x, user.y - 15);
     }
   }
 
@@ -102,6 +140,8 @@ function update()
     ctx.fill();
     ctx.stroke();
   }
+
+
 
   if (dead)
   {

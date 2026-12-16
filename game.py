@@ -26,11 +26,14 @@ class User:
   dead = False
   time_dead = 0
 
-  def __init__(self, websocket, user_id, x, y):
+  bullets_per_second = 1
+
+  def __init__(self, websocket, user_id, x, y, bullets_per_second):
     self.websocket = websocket
     self.user_id = user_id
     self.x = x
     self.y = y
+    self.bullets_per_second = bullets_per_second
 
 class Bullet:
     bullet_id = -1
@@ -63,7 +66,7 @@ EVENT_BULLET_POSITION_SEQ_COUNTER = random.randint(0, 100000)
 
 BULLET_SPEED = 10
 BULLET_TIME_TO_LIVE = 1
-BULLET_COOLDOWN = .2
+BASE_BULLETS_PER_SECOND = 4
 
 UPDATES_PER_SECOND = 60
 
@@ -98,10 +101,10 @@ def event_remove_user(user_id):
   return json.dumps({"type": "remove user", "user_id": str(user_id)})
 
 def event_new_bullet(bullet):
-    return json.dumps({"type": "new bullet", "bullet_id": str(bullet.bullet_id), "from_user_id": str(bullet.from_user_id), "pos_x": str(bullet.x), "pos_y": bullet.y});
+    return json.dumps({"type": "new bullet", "bullet_id": str(bullet.bullet_id), "from_user_id": str(bullet.from_user_id), "pos_x": str(bullet.x), "pos_y": bullet.y})
 
 def event_remove_bullet(bullet_id):
-    return json.dumps({"type": "remove bullet", "bullet_id": str(bullet_id)});
+    return json.dumps({"type": "remove bullet", "bullet_id": str(bullet_id)})
 
 def event_position(user):
   global EVENT_POSITION_SEQ_COUNTER
@@ -126,7 +129,7 @@ async def handler(websocket):
   global USERS, USER_ID_COUNTER, EVENT_BULLET_POSITION_SEQ_COUNTER
 
   USER_ID_COUNTER += 1
-  user = User(websocket, USER_ID_COUNTER - 1, random.randint(0, CANVAS_WIDTH), random.randint(0, CANVAS_HEIGHT))
+  user = User(websocket, USER_ID_COUNTER - 1, random.randint(0, CANVAS_WIDTH), random.randint(0, CANVAS_HEIGHT), BASE_BULLETS_PER_SECOND)
 
   try:
     USERS.add(user)
@@ -159,7 +162,7 @@ async def handler(websocket):
   
         broadcast(event_new_user(user))
         has_broadcasted_user = True
-        continue;
+        continue
       elif has_broadcasted_user == False:
         continue
  
@@ -178,7 +181,7 @@ async def handler(websocket):
         if user.dead == True:
             continue
 
-        if user.since_last_bullet < BULLET_COOLDOWN:
+        if user.since_last_bullet < 1 / user.bullets_per_second:
             continue
 
         user.since_last_bullet = 0
@@ -220,7 +223,8 @@ async def update():
                     user.x = random.randint(0, CANVAS_WIDTH)
                     user.y = random.randint(0, CANVAS_HEIGHT)
                     broadcast(event_position(user))
-                    await send(user.websocket, json.dumps({"type": "alive", "pos_x": str(user.x), "pos_y": str(user.y)}))
+                    await send(user.websocket, json.dumps({"type": "respawn", "pos_x": str(user.x), "pos_y": str(user.y)}))
+                    broadcast(json.dumps({"type": "life", "user_id": str(user.user_id)}))
                 else:
                     continue
 
@@ -233,7 +237,16 @@ async def update():
                 if math.sqrt(math.pow(bullet.x - user.x, 2) + math.pow(bullet.y - user.y, 2)) < BULLET_RADIUS + USER_RADIUS:
                     bullets_to_remove.append(bullet)
                     user.dead = True
+                    user.bullets_per_second = BASE_BULLETS_PER_SECOND
                     await send(user.websocket, json.dumps({"type": "kill", "length": KILL_TIME}))
+                    broadcast(json.dumps({"type": "death", "user_id": str(user.user_id)}))
+                    
+                    for maybe_shooter in USERS:
+                      if maybe_shooter.user_id == bullet.from_user_id:
+                        # increment shooter's bps by 1, should send a message or something to let the shooter know.
+                        maybe_shooter.bullets_per_second += 1
+                        await send(maybe_shooter.websocket, json.dumps({"type": "message", "message": "Kill! Your BPS is now " + str(maybe_shooter.bullets_per_second)}))
+                        break
 
         for bullet in bullets_to_remove:
             broadcast(event_remove_bullet(bullet.bullet_id))

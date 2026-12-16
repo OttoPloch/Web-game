@@ -1,4 +1,6 @@
-class Ball {
+class User {
+  dead = false;
+
   constructor(user_id, x, y, name, color) {
     this.user_id = user_id;
     this.x = x;
@@ -18,18 +20,18 @@ class Bullet {
 }
 
 function add_user(user_id, pos_x, pos_y, name, color) {
-  // console.log("Adding ball with id ", user_id);
-  balls.add(new Ball(Number(user_id), Number(pos_x), Number(pos_y), name, color));
+  // console.log("Adding user with id ", user_id);
+  users.add(new User(Number(user_id), Number(pos_x), Number(pos_y), name, color));
 }
 
 function remove_user(user_id)
 {
-  for (const ball of balls)
+  for (const user of users)
   {
-    if (ball.user_id == user_id)
+    if (user.user_id == user_id)
     {
-      // console.log("Removing ball with id ", ball.user_id);
-      balls.delete(ball);
+      // console.log("Removing user with id ", user.user_id);
+      users.delete(user);
       break;
     }
   }
@@ -66,7 +68,7 @@ var my_color = "red";
 
 var expected_bullet_seq = -1;
 
-var balls = new Set();
+var users = new Set();
 var bullets = new Set();
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -75,7 +77,7 @@ window.addEventListener("DOMContentLoaded", () => {
   websocket.onmessage = ({ data }) => {
     const event = JSON.parse(data);
 
-    console.log("Received event with type:", event.type);
+    // console.log("Received event with type:", event.type);
     switch (event.type) 
     {
       case "hello":
@@ -96,17 +98,17 @@ window.addEventListener("DOMContentLoaded", () => {
             add_bullet(bullet, event.bullets[bullet].pos_x, event.bullets[bullet].pos_y);
         }
 
-        var params = new URLSearchParams(window.location.search); var ball_name = params.get("name");
-        if (ball_name == "")
-          ball_name = "John";
-        var ball_color = params.get("color");
-        if (ball_color == "")
-          ball_color = "#e8754e";
+        var params = new URLSearchParams(window.location.search); var user_name = params.get("name");
+        if (user_name == "")
+          user_name = "John";
+        var user_color = params.get("color");
+        if (user_color == "")
+          user_color = "#e8754e";
 
-        my_name = ball_name;
-        my_color = ball_color;
+        my_name = user_name;
+        my_color = user_color;
 
-        websocket.send(JSON.stringify({ action: "my_info", name: ball_name, color: ball_color}));
+        websocket.send(JSON.stringify({ action: "my_info", name: user_name, color: user_color}));
         break;
       case "new user":
         add_user(event.user_id, event.pos_x, event.pos_y, event.name, event.color);
@@ -123,13 +125,13 @@ window.addEventListener("DOMContentLoaded", () => {
 
         expected_seq = event.sequence + 1;
 
-        for (const ball of balls)
+        for (const user of users)
         {
-          if (ball.user_id == Number(event.user_id))
+          if (user.user_id == Number(event.user_id))
           {
-            // console.log("Updating ball with id ", ball.user_id, " to pos ", event.pos_x, ", ", event.pos_y);
-            ball.x = Number(event.pos_x);
-            ball.y = Number(event.pos_y);
+            // console.log("Updating user with id ", user.user_id, " to pos ", event.pos_x, ", ", event.pos_y);
+            user.x = Number(event.pos_x);
+            user.y = Number(event.pos_y);
           }
         }
         break;
@@ -162,11 +164,28 @@ window.addEventListener("DOMContentLoaded", () => {
         dead = true;
         dead_time_left = Number(event.length);
         break;
-      case "alive":
+      case "respawn":
         dead = false;
         dead_time_left = -1;
         x = Number(event.pos_x);        
         y = Number(event.pos_y);        
+        break;
+      case "death":
+        for (const user of users)
+        {
+          if (user.user_id == event.user_id)
+            user.dead = true;
+        }
+        break;
+      case "life":
+        for (const user of users)
+        {
+          if (user.user_id == event.user_id)
+            user.dead = false;
+        }
+        break;
+      case "message":
+        console.log("Message Received:", event.message);
         break;
     }
   };
