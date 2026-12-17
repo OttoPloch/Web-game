@@ -6,6 +6,11 @@ body {
   background-color: #FEA866;
 }
 
+input {
+    box-sizing: border-box;
+    margin: 0;
+}
+
 .pixelated {
   image-rendering: pixelated;
 }
@@ -29,7 +34,17 @@ body {
   background-color: gray;
   color: white;
 
+  border: 2px outset dimgray;
+
   width: 80px;
   height: 40px;
+}
+
+.form_button:hover {
+  background-color: rgb(150 150 150);
+}
+
+.form_button:active {
+  border-style: solid;
 }
 

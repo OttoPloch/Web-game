@@ -1,10 +1,13 @@
 currentlyPressedKeys = {};
 
 window.addEventListener("keydown", function(event) {
-  if (document.visibilityState === "visible" && document.hasFocus())
-  {
-    currentlyPressedKeys[event.code] = true;
-  }
+  if (document.activeElement.nodeName == "INPUT" && document.activeElement.type == "text")
+    return;
+
+  if (document.visibilityState != "visible" || !document.hasFocus())
+    return;
+
+  currentlyPressedKeys[event.code] = true;
 });
 
 window.addEventListener("keyup", function(event) {

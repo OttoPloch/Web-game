@@ -6,14 +6,25 @@ window.addEventListener("DOMContentLoaded", () => {
 
     chat_div.id = "chat";
 
-    document.getElementById("chat-submit").onclick = () => {
+    document.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+
         var chat_input = document.getElementById("chat-input");
         websocket.send(JSON.stringify({ action: "chat", message: chat_input.value}));
+
+        chat_input.value = "";
+    });
+
+    document.getElementById("back-button").onclick = () => {
+        window.location.href = getURL("http://", "/");
     };
 });
 
 function addChatMessage(message, author, author_id, time = "--:--:--", color)
 {
+    if (message == "")
+        return;
+
     var new_message_span = document.createElement("span");
     new_message_span.classList.add("chat-message");
 

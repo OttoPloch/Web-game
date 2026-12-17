@@ -1,11 +1,6 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-canvas.width = 100;
-canvas.height = 100;
-
-ctx.textAlign = "center";
-
 ctx.strokeStyle = "gray";
 ctx.fillStyle = "blue";
 

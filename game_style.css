@@ -4,10 +4,22 @@ body {
 }
 
 canvas {
-  border: 2px inset black;
-  image-rendering: pixelated;
+    border: 2px inset black;
+    image-rendering: pixelated;
 
-  background-color: white;
+    background-color: white;
+
+    font-family: monospace;
+}
+
+input {
+    border: 2px inset black;
+
+    background-color: white;
+    border-radius: 0;
+    color: black;
+
+    font-family: monospace;
 }
 
 #game-div {
@@ -68,16 +80,19 @@ canvas {
     margin-left: auto;
 }
 
-#chat-div {
+#chat-form {
     display: flex;
     justify-content: center;
     align-items: center;
-}
 
-#chat-input {
+    color: red;
+
     margin-top: 5px;
     margin-bottom: 5px;
 
+    width: 100%; }
+
+#chat-input {
     box-sizing: border-box;
 
     width: 100%;
@@ -85,11 +100,45 @@ canvas {
 }
 
 #chat-submit {
-    margin-top: 4px;
-    margin-bottom: 6px;
-
     margin-left: 10px;
 
+    box-sizing: border-box;
     height: 33px;
+    white-space: nowrap;
+
+    border-style: outset;
+}
+
+#back-button {
+    margin-left: 4px;
+    margin-right: 0;
+
+    box-sizing: border-box;
+    height: 33px;
+    white-space: nowrap;
+
+    background-color: white;
+    border-radius: 0;
+    color: black;
+
+    border: 2px outset black;
+}
+
+#chat-submit:hover {
+    background-color: lightgray;
+    border-color: dimgray;
+}
+
+#chat-submit:active {
+    border-style: inset;
+}
+
+#back-button:hover {
+    background-color: lightgray;
+    border-color: dimgray;
+}
+
+#back-button:active {
+    border-style: inset;
 }
 

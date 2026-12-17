@@ -112,17 +112,19 @@ function update()
 
     if (user.user_id == my_user_id)
     {
+      ctx.textAlign = "center";
       ctx.fillStyle = my_color;
       ctx.font = "12px monospace";
       ctx.fillText(user.name + " (You)", user.x, user.y - 15);
-      ctx.lineWidth = .5;
+      ctx.lineWidth = .4;
+      ctx.strokeText(user.name + " (You)", user.x, user.y - 15);
     }
     else
     {
+      ctx.textAlign = "center";
       ctx.fillStyle = "black";
       ctx.font = "12px monospace";
       ctx.fillText(user.name, user.x, user.y - 15);
-      ctx.lineWidth = .5;
     }
   }
 
@@ -139,6 +141,7 @@ function update()
 
   if (dead)
   {
+    ctx.textAlign = "center";
     ctx.font = "24px Courier New";
     ctx.fillStyle = my_color; 
     ctx.fillText("YOU DIED! Respawning in " + String(dead_time_left.toFixed(1)) + " seconds", canvas.width / 2, canvas.height / 2);
