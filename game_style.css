@@ -1,9 +1,6 @@
 body {
   font-family: monospace;
   background-color: gray;
-
-  height: 100%;
-  overflow: hidden;
 }
 
 canvas {
@@ -157,8 +154,6 @@ input {
     position: fixed;
     left: 40px;
     bottom: 40px;
-
-    visibility: visible;
 }
 
 #joystick-middle {
@@ -179,17 +174,16 @@ input {
     -khtml-user-select: none; -webkit-user-select: none;
     -o-user-select: none;
     user-select: none;
-
-    visibility: visible;
 }
 
 #joystick-toggle {
-    position: fixed;
-    bottom: 0;
-  
-    margin-left: auto;
+    font-size: 16px;
 
     background-color: white;
     color: black;
+  
+    position: fixed;
+    right: 0;
+    bottom: 0;
 }
 

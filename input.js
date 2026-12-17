@@ -26,9 +26,11 @@ mouseDown = false;
 
 var joystick = document.createElement("div");
 joystick.id = "joystick";
+joystick.style.visibility = "hidden";
 
 var joystick_middle = document.createElement("div");
 joystick_middle.id = "joystick-middle";
+joystick_middle.style.visibility = "hidden";
 
 var joystickX = 0;
 var joystickY = 0;
@@ -103,6 +105,9 @@ window.addEventListener("DOMContentLoaded", () => {
         const rect = joystick.getBoundingClientRect();
         for (const changedTouch of event.changedTouches)
         {
+            if (changedTouch.pageX > rect.right || changedTouch.pageY < rect.top)
+                continue;
+
             joystickX = changedTouch.pageX - rect.left - rect.width / 2;
             joystickY = changedTouch.pageY - rect.top - rect.height / 2;
         }
@@ -140,6 +145,9 @@ window.addEventListener("DOMContentLoaded", () => {
         const rect = joystick.getBoundingClientRect();
         for (const changedTouch of event.changedTouches)
         {
+            if (changedTouch.pageX > rect.right + 200 || changedTouch.pageY < rect.top - 200)
+                continue;
+
             joystickX = changedTouch.pageX - rect.left - rect.width / 2;
             joystickY = changedTouch.pageY - rect.top - rect.height / 2;
         }
@@ -161,12 +169,16 @@ window.addEventListener("DOMContentLoaded", () => {
 
     var toggle = document.getElementById("joystick-toggle");
     toggle.onclick = () => {
-      console.log(joystick.style.visibility);
-
-      if (joystick.style.visibility == "hidden")
-          joystick.style.visibility = "visible";
-      else if (joystick.style.visibility == "visible")
-          joystick.style.visibility = "hidden";
+      if (joystick.style.visibility == "visible")
+      {
+        joystick.style.visibility = "hidden";
+        joystick_middle.style.visibility = "hidden";
+      }
+      else
+      {
+        joystick.style.visibility = "visible";
+        joystick_middle.style.visibility = "visible";
+      }
     };
 
 });
