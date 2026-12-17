@@ -34,11 +34,7 @@ function update()
   
     if (currentlyPressedKeys["KeyP"] || mouseDown)
     {
-        var diffX = mouseX - x;
-        var diffY = mouseY - y;
-        var angle = Math.atan2(diffY, diffX);
-
-        websocket.send(JSON.stringify({ action: "bullet", from_user_id: String(my_user_id), pos_x: String(x), pos_y: String(y), angle: String(angle) }));
+        sendBullet();
     }
 
     if (move_x != 0 && move_y != 0)
@@ -99,8 +95,8 @@ function update()
     }
     
   
-    var diffX = mouseX - x;
-    var diffY = mouseY - y;
+    var diffX = inputX - x;
+    var diffY = inputY - y;
     var angle = Math.atan2(diffY, diffX);
 
     var startX = x + AIM_INDICATOR_OFFSET * Math.cos(angle);

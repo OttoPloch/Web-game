@@ -9,8 +9,8 @@ window.addEventListener("keyup", function(event) {
   currentlyPressedKeys[event.code] = false;
 });
 
-var mouseX = 0;
-var mouseY = 0;
+var inputX = 0;
+var inputY = 0;
 
 mouseDown = false;
 
@@ -25,16 +25,42 @@ window.addEventListener("mouseup", function(event) {
 window.addEventListener("DOMContentLoaded", () => {
     canvas.addEventListener("mousemove", (event) => {
         const rect = canvas.getBoundingClientRect();
-        mouseX = event.clientX - rect.left;
-        mouseY = event.clientY - rect.top;
+        inputX = event.clientX - rect.left;
+        inputY = event.clientY - rect.top;
 
-        if (mouseX < 0)
-            mouseX = 0
-        else if (mouseX > canvas.width)
-            mouseX = canvas.width
-        if (mouseY < 0)
-            mouseY = 0
-        else if (mouseY > canvas.height)
-            mouseY = canvas.height
+        if (inputX < 0)
+            inputX = 0
+        else if (inputX > canvas.width)
+            inputX = canvas.width
+        if (inputY < 0)
+            inputY = 0
+        else if (inputY > canvas.height)
+            inputY = canvas.height
+    });
+
+    canvas.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+
+        const rect = canvas.getBoundingClientRect();
+
+        for (const changedTouch of event.changedTouches)
+        {
+            inputX = changedTouch.pageX - rect.left;
+            inputY = changedTouch.pageY - rect.top;
+        }
+
+        sendBullet();
     });
 });
+
+function sendBullet()
+{
+    if (dead) return;
+
+    var diffX = inputX - x;
+    var diffY = inputY - y;
+    var angle = Math.atan2(diffY, diffX);
+
+    websocket.send(JSON.stringify({ action: "bullet", from_user_id: String(my_user_id), pos_x: String(x), pos_y: String(y), angle: String(angle) }));
+}
+
