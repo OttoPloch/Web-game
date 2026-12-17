@@ -86,7 +86,8 @@ window.addEventListener("DOMContentLoaded", () => {
         x = Number(event.pos_x);
         y = Number(event.pos_y);
 
-        // console.log("OTHERS: ", event.others);
+        canvas.width = Number(event.arena_width);
+        canvas.height = Number(event.arena_height);
 
         for (const other in event.others)
         {
@@ -185,7 +186,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         break;
       case "message":
-        console.log("Message Received:", event.message);
+        addChatMessage(event.message, event.author, event.author_id, event.time, event.color);
         break;
     }
   };

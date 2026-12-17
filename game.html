@@ -7,11 +7,18 @@
     <link id="style" rel="stylesheet" href="game_style.css">
     <script src="input.js"></script>
     <script src="connection.js"></script>
+    <script src="chat.js"></script>
   </head>
   <body>
-    <div id="canvas-div">
-      <canvas id="canvas" width="600px" height="400px">Game canvas</canvas>
-      <script id="script"></script>
+    <div id="game-div">
+        <div id="canvas-div">
+          <canvas id="canvas">Game canvas</canvas>
+            <script id="script"></script>
+        </div>
+        <div id="chat-div">
+            <input type="text" id="chat-input" placeholder="Enter a message here...">
+            <button id="chat-submit">Send</button>
+        </div>
     </div>
 
     <script id="update_script" type="text/javascript"></script> 

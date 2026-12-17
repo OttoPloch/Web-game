@@ -116,7 +116,6 @@ function update()
       ctx.font = "12px monospace";
       ctx.fillText(user.name + " (You)", user.x, user.y - 15);
       ctx.lineWidth = .5;
-      ctx.strokeText(user.name + " (You)", user.x, user.y - 15);
     }
     else
     {
@@ -124,7 +123,6 @@ function update()
       ctx.font = "12px monospace";
       ctx.fillText(user.name, user.x, user.y - 15);
       ctx.lineWidth = .5;
-      ctx.strokeText(user.name, user.x, user.y - 15);
     }
   }
 

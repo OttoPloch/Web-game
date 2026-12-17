@@ -1,8 +1,10 @@
-const currentlyPressedKeys = {};
+currentlyPressedKeys = {};
 
 window.addEventListener("keydown", function(event) {
-  // console.log("Just Pressed " + event.code);
-  currentlyPressedKeys[event.code] = true;
+  if (document.visibilityState === "visible" && document.hasFocus())
+  {
+    currentlyPressedKeys[event.code] = true;
+  }
 });
 
 window.addEventListener("keyup", function(event) {
@@ -23,7 +25,7 @@ window.addEventListener("mouseup", function(event) {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-    canvas.addEventListener("mousemove", (event) => {
+    document.addEventListener("mousemove", (event) => {
         const rect = canvas.getBoundingClientRect();
         inputX = event.clientX - rect.left;
         inputY = event.clientY - rect.top;
@@ -42,15 +44,33 @@ window.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
 
         const rect = canvas.getBoundingClientRect();
-
         for (const changedTouch of event.changedTouches)
         {
             inputX = changedTouch.pageX - rect.left;
             inputY = changedTouch.pageY - rect.top;
         }
 
-        sendBullet();
+        mouseDown = true;
     });
+    
+    canvas.addEventListener("touchend", (event) => {
+        event.preventDefault();
+
+        mouseDown = false;
+    });
+    
+    canvas.addEventListener("touchmove", (event) => {
+        event.preventDefault();
+        
+        const rect = canvas.getBoundingClientRect();
+        for (const changedTouch of event.changedTouches)
+        {
+            inputX = changedTouch.pageX - rect.left;
+            inputY = changedTouch.pageY - rect.top;
+        }
+    });
+
+
 });
 
 function sendBullet()
