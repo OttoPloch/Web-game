@@ -20,22 +20,27 @@ function update()
 
   if (!dead)
   {
-    var move_x = 0;
-    var move_y = 0;
-  
+    var joystick = document.getElementById("joystick");
+    var joystick_rect = joystick.getBoundingClientRect();
+    var joystick_input_length = Math.sqrt(Math.pow(joystickX, 2) + Math.pow(joystickY, 2));
+
+    // not good, player can move however fast they want because not checked by server.
+    var move_speed = 2;
+    
+    var move_x = move_speed * (joystickX / (joystick_rect.width / 2));
+    var move_y = move_speed * (joystickY / (joystick_rect.height / 2));
+
     if (currentlyPressedKeys["KeyD"] || currentlyPressedKeys["ArrowRight"])
-        move_x = 2;
+        move_x = move_speed;
     if (currentlyPressedKeys["KeyS"] || currentlyPressedKeys["ArrowDown"])
-        move_y = 2;
+        move_y = move_speed;
     if (currentlyPressedKeys["KeyA"] || currentlyPressedKeys["ArrowLeft"])
-        move_x = -2;
+        move_x = -move_speed;
     if (currentlyPressedKeys["KeyW"] || currentlyPressedKeys["ArrowUp"])
-        move_y = -2;
+        move_y = -move_speed;
   
     if (currentlyPressedKeys["KeyP"] || mouseDown)
-    {
         sendBullet();
-    }
 
     if (move_x != 0 && move_y != 0)
     {

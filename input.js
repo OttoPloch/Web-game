@@ -19,6 +19,15 @@ var inputY = 0;
 
 mouseDown = false;
 
+var joystick = document.createElement("div");
+joystick.id = "joystick";
+
+var joystick_middle = document.createElement("div");
+joystick_middle.id = "joystick-middle";
+
+var joystickX = 0;
+var joystickY = 0;
+
 window.addEventListener("mousedown", function(event) {
     mouseDown = true;        
 });
@@ -28,6 +37,9 @@ window.addEventListener("mouseup", function(event) {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
+    document.body.prepend(joystick);
+    document.body.prepend(joystick_middle);
+
     document.addEventListener("mousemove", (event) => {
         const rect = canvas.getBoundingClientRect();
         inputX = event.clientX - rect.left;
@@ -72,6 +84,53 @@ window.addEventListener("DOMContentLoaded", () => {
             inputY = changedTouch.pageY - rect.top;
         }
     });
+
+    joystick.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+
+        const rect = joystick.getBoundingClientRect();
+        for (const changedTouch of event.changedTouches)
+        {
+            joystickX = changedTouch.pageX - rect.left - rect.width / 2;
+            joystickY = changedTouch.pageY - rect.top - rect.height / 2;
+        }
+
+        const middle_rect = joystick_middle.getBoundingClientRect();
+
+        joystick_middle.style.left = String(rect.left + rect.width / 2 + joystickX - middle_rect.width / 2) + "px";
+        joystick_middle.style.bottom = String(Number(joystick.style.bottom) + rect.height / 2 - joystickY - middle_rect.height / 2) + "px";
+    });
+    
+    joystick.addEventListener("touchend", (event) => {
+        event.preventDefault();
+
+        joystickX = 0;
+        joystickY = 0;
+
+        const rect = joystick.getBoundingClientRect();
+
+        const middle_rect = joystick_middle.getBoundingClientRect();
+
+        joystick_middle.style.left = String(rect.left + rect.width / 2 + middle_rect.width / 2) + "px";
+        joystick_middle.style.bottom = String(Number(joystick.style.bottom) + rect.height / 2 - middle_rect.height / 2) + "px";
+    });
+    
+    joystick.addEventListener("touchmove", (event) => {
+        event.preventDefault();
+        
+        const rect = joystick.getBoundingClientRect();
+        for (const changedTouch of event.changedTouches)
+        {
+            joystickX = changedTouch.pageX - rect.left - rect.width / 2;
+            joystickY = changedTouch.pageY - rect.top - rect.height / 2;
+        }
+
+        const middle_rect = joystick_middle.getBoundingClientRect();
+
+        joystick_middle.style.left = String(rect.left + rect.width / 2 + joystickX - middle_rect.width / 2) + "px";
+        joystick_middle.style.bottom = String(Number(joystick.style.bottom) + rect.height / 2 - joystickY - middle_rect.height / 2) + "px";
+    });
+
 
 
 });

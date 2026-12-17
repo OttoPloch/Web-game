@@ -142,3 +142,39 @@ input {
     border-style: inset;
 }
 
+#joystick {
+    width: 100px;
+    height: 100px;
+
+    background-color: gray;
+    border: 2px solid black;
+  
+    border-radius: 50px;
+
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+}
+
+#joystick-middle {
+    width: 30px;
+    height: 30px;
+
+    background-color: white;
+    border: 2px solid gray;
+    border-radius: 15px;
+
+    border-style: solid;
+
+    position: fixed;
+    bottom: 50px;
+    left: 50px;
+  
+    z-index: 100;
+
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none; -webkit-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+
+}
