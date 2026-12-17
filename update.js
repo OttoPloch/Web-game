@@ -8,6 +8,8 @@ function update()
   var dt = (Date.now() - last_time) / 1000;
   last_time = Date.now();
 
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
   if (dead)
   {
     dead_time_left -= dt;
@@ -21,31 +23,39 @@ function update()
   if (!dead)
   {
     var joystick = document.getElementById("joystick");
-    var joystick_rect = joystick.getBoundingClientRect();
+    const joystick_rect = joystick.getBoundingClientRect();
     var joystick_input_length = Math.sqrt(Math.pow(joystickX, 2) + Math.pow(joystickY, 2));
 
     // not good, player can move however fast they want because not checked by server.
     var move_speed = 2;
     
-    var move_x = move_speed * (joystickX / (joystick_rect.width / 2));
-    var move_y = move_speed * (joystickY / (joystick_rect.height / 2));
+    var move_x = (joystickX / (joystick_rect.width / 2));
+    var move_y = (joystickY / (joystick_rect.height / 2));
+
+    if (Math.abs(move_x) > 1)
+      move_x = Math.sign(move_x);
+    if (Math.abs(move_y) > 1)
+      move_y = Math.sign(move_y);
 
     if (currentlyPressedKeys["KeyD"] || currentlyPressedKeys["ArrowRight"])
-        move_x = move_speed;
+        move_x = 1;
     if (currentlyPressedKeys["KeyS"] || currentlyPressedKeys["ArrowDown"])
-        move_y = move_speed;
+        move_y = 1;
     if (currentlyPressedKeys["KeyA"] || currentlyPressedKeys["ArrowLeft"])
-        move_x = -move_speed;
+        move_x = -1;
     if (currentlyPressedKeys["KeyW"] || currentlyPressedKeys["ArrowUp"])
-        move_y = -move_speed;
+        move_y = -1;
   
     if (currentlyPressedKeys["KeyP"] || mouseDown)
         sendBullet();
-
-    if (move_x != 0 && move_y != 0)
+    
+    if (move_x != 0 || move_y != 0)
     {
-        move_x /= Math.sqrt(2);
-        move_y /= Math.sqrt(2);
+        move_x /= Math.sqrt(Math.pow(move_x, 2) + Math.pow(move_y, 2));
+        move_y /= Math.sqrt(Math.pow(move_x, 2) + Math.pow(move_y, 2));
+
+        move_x *= move_speed;
+        move_y *= move_speed;
     }
 
     x += move_x;
@@ -60,8 +70,6 @@ function update()
     y = 0
   if (y > canvas.height)
     y = canvas.height
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   ctx.fillStyle = my_color;
   ctx.beginPath();
